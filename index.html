@@ -193,3 +193,435 @@
       padding: 11px 13px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .build-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .build-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--card-2);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .build-kicker {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .build-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .build-arrow {
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #0d1305;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-accent:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    textarea, .output {
+      width: 100%;
+      background: #11151d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 13px;
+    }
+    textarea { min-height: 76px; margin-bottom: 8px; }
+    .output { min-height: 64px; margin-top: 8px; white-space: pre-wrap; }
+    .status-line {
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      min-height: 16px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hud">
+      <div class="profile-pill">
+        <div class="avatar" id="avatarLetter">N</div>
+        <span class="lvl-badge">LVL <span id="lvlVal">1</span></span>
+      </div>
+      <div class="stats-group">
+        <div class="stat-pill">⚡ <span id="energyVal">50</span></div>
+        <div class="stat-pill">💠 <span id="pointsVal">400</span></div>
+        <div class="stat-pill">✨ <span id="creditsVal">10</span></div>
+        <button class="plus-btn" id="hudAdBtn" type="button" title="Watch Ad">+</button>
+      </div>
+    </div>
+
+    <div class="status-line" id="statusLine">Studio ready. Modules upgrade karein ya AI Prompts generate karein.</div>
+
+    <!-- TAB 1: STUDIO (Main Screen) -->
+    <div class="page active" id="page-studio">
+      <div class="stage-box">
+        <div class="stage-header">
+          <div class="brand-title">AI FOUNDRY</div>
+          <div class="brand-sub">CREATOR STUDIO</div>
+        </div>
+
+        <div class="stage-layout">
+          <div class="side-col">
+            <button class="side-action" id="helpBtn" type="button">
+              <span class="round-icon">❓</span>
+              <span class="side-label">Help?</span>
+            </button>
+            <button class="side-action" id="guideBtn" type="button">
+              <span class="round-icon">📘</span>
+              <span class="side-label">Guide</span>
+            </button>
+            <button class="side-action" id="inviteBtn" type="button">
+              <span class="round-icon">👥</span>
+              <span class="side-label">Invite</span>
+            </button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-emblem">🤖💡</div>
+            <div class="hero-caption" id="studioHeadline">Content & Prompt Lab</div>
+            <div class="hero-sub">Points earn karein aur AI Credits se ideas banayein</div>
+          </div>
+
+          <div class="side-col">
+            <button class="side-action" id="boostBtn" type="button">
+              <span class="round-icon">🎬</span>
+              <span class="side-label">Ad Boost</span>
+            </button>
+            <button class="side-action" id="tasksJumpBtn" type="button">
+              <span class="round-icon">📝</span>
+              <span class="side-label">Tasks</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="milestone-strip">
+          <span>Rank: Starter</span>
+          <span>•</span>
+          <span>Active Studio</span>
+        </div>
+      </div>
+
+      <div class="build-card" id="upgradeCard">
+        <div class="build-left">
+          <div class="build-thumb">🛠️</div>
+          <div>
+            <div class="build-kicker">Upgrade Module</div>
+            <div class="build-name" id="moduleName">Prompt Engine v1 (Cost: 100 pts)</div>
+          </div>
+        </div>
+        <div class="build-arrow">↗</div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">AI Prompt Generator</div>
+        <div class="panel-sub">1 AI Credit = structured prompt idea, caption, ya study note</div>
+        <textarea id="aiInput" placeholder="Apna topic ya idea likhein..."></textarea>
+        <div class="row-between">
+          <button class="btn-accent" id="genBtn" type="button">Generate (1 Credit)</button>
+          <button class="btn-accent" id="cardAdBtn" type="button">Watch Ad (+1 Credit)</button>
+        </div>
+        <div class="output" id="aiBox">Aapka AI result yahan aayega.</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TASKS -->
+    <div class="page" id="page-tasks">
+      <div class="panel-card">
+        <div class="row-between">
+          <div>
+            <div class="panel-title">Watch AdsGram Video</div>
+            <div class="panel-sub" style="margin-bottom:0;">+50 Studio Points & +1 AI Credit</div>
+          </div>
+          <button class="btn-accent" id="taskAdBtn" type="button">Watch</button>
+        </div>
+      </div>
+      <div class="panel-card">
+        <div class="row-between">
+          <div>
+            <div class="panel-title">Daily Studio Check-in</div>
+            <div class="panel-sub" style="margin-bottom:0;">+75 Studio Points</div>
+          </div>
+          <button class="btn-accent" id="checkinBtn" type="button">Claim</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PROMPTS -->
+    <div class="page" id="page-prompts">
+      <div class="panel-card">
+        <div class="panel-title">Preset Prompt Ideas</div>
+        <div class="panel-sub">Tap karke Studio tab mein load karein</div>
+        <div class="row-between" style="margin-bottom:8px;">
+          <span style="font-size:13px;">Short video script & hook ideas</span>
+          <button class="btn-accent" data-preset="Short video script and hook ideas for creators" type="button">Use</button>
+        </div>
+        <div class="row-between">
+          <span style="font-size:13px;">Exam revision notes & key points</span>
+          <button class="btn-accent" data-preset="Clear revision notes and key bullet points" type="button">Use</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MODULES -->
+    <div class="page" id="page-modules">
+      <div class="panel-card">
+        <div class="panel-title">Studio Modules</div>
+        <div class="panel-sub">Modules upgrade karne se aapka Studio Level badhta hai</div>
+        <div class="row-between">
+          <span style="font-size:13px;" id="modSummary">Current Level: 1 • Studio Points: 400</span>
+          <button class="btn-accent" id="modUpgradeBtn" type="button">Upgrade (100 pts)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="panel-card">
+        <div class="panel-title" id="profName">Creator</div>
+        <div class="panel-sub" id="profHandle">@telegram_user</div>
+        <div style="font-size:13px; color:var(--muted);">
+          Level: <strong id="profLvl" style="color:var(--text);">1</strong> •
+          AI Credits: <strong id="profCredits" style="color:var(--text);">10</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-page="page-studio" type="button"><span>🏠</span><span>Studio</span></button>
+    <button class="nav-btn" data-page="page-tasks" type="button"><span>✅</span><span>Tasks</span></button>
+    <button class="nav-btn" data-page="page-prompts" type="button"><span>💡</span><span>Prompts</span></button>
+    <button class="nav-btn" data-page="page-modules" type="button"><span>🧱</span><span>Modules</span></button>
+    <button class="nav-btn" data-page="page-profile" type="button"><span>👤</span><span>Profile</span></button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    if (tgUser?.first_name) {
+      document.getElementById("avatarLetter").textContent = tgUser.first_name[0].toUpperCase();
+      document.getElementById("profName").textContent = tgUser.first_name;
+    }
+    if (tgUser?.username) {
+      document.getElementById("profHandle").textContent = "@" + tgUser.username;
+    }
+
+    // Apne AdsGram dashboard se mila Reward Block ID yahan dalein
+    const BLOCK_ID = "YOUR_REWARD_BLOCK_ID";
+    const AdController = window.Adsgram?.init({ blockId: BLOCK_ID });
+
+    let level = 1;
+    let energy = 50;
+    let points = 400;
+    let credits = 10;
+    let checkinDone = false;
+    let busy = false;
+
+    const UPGRADE_COST = 100;
+
+    function setStatus(msg) {
+      document.getElementById("statusLine").textContent = msg;
+    }
+
+    function syncUI() {
+      document.getElementById("lvlVal").textContent = level;
+      document.getElementById("energyVal").textContent = energy;
+      document.getElementById("pointsVal").textContent = points;
+      document.getElementById("creditsVal").textContent = credits;
+      document.getElementById("profLvl").textContent = level;
+      document.getElementById("profCredits").textContent = credits;
+      document.getElementById("modSummary").textContent =
+        `Current Level: ${level} • Studio Points: ${points}`;
+      document.getElementById("moduleName").textContent =
+        `Prompt Engine v${level} (Cost: ${UPGRADE_COST} pts)`;
+    }
+
+    function openPage(pageId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openPage(btn.dataset.page));
+    });
+
+    async function runRewardAd(btn) {
+      if (busy) return;
+      if (!AdController) {
+        setStatus("AdsGram SDK load nahi hua. Block ID ya network check karein.");
+        return;
+      }
+      busy = true;
+      if (btn) btn.disabled = true;
+      setStatus("Ad load ho raha hai...");
+
+      try {
+        await AdController.show();
+        points += 50;
+        credits += 1;
+        energy = Math.min(100, energy + 10);
+        setStatus("Ad complete! +50 Points aur +1 AI Credit add ho gaya.");
+      } catch (e) {
+        setStatus("Ad complete nahi hua ya abhi available nahi hai.");
+      } finally {
+        busy = false;
+        if (btn) btn.disabled = false;
+        syncUI();
+      }
+    }
+
+    document.getElementById("hudAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
+    document.getElementById("boostBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
+    document.getElementById("cardAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
+    document.getElementById("taskAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
+
+    function upgradeStudio() {
+      if (points < UPGRADE_COST) {
+        setStatus(`Upgrade ke liye kam se kam ${UPGRADE_COST} Studio Points chahiye.`);
+        return;
+      }
+      points -= UPGRADE_COST;
+      level += 1;
+      setStatus(`Studio upgraded to Level ${level}!`);
+      syncUI();
+    }
+
+    document.getElementById("upgradeCard").addEventListener("click", upgradeStudio);
+    document.getElementById("modUpgradeBtn").addEventListener("click", upgradeStudio);
+
+    document.getElementById("genBtn").addEventListener("click", () => {
+      const text = document.getElementById("aiInput").value.trim();
+      if (!text) {
+        setStatus("Pehle koi topic ya prompt likhein.");
+        return;
+      }
+      if (credits <= 0) {
+        setStatus("AI Credits khatam hain. Watch Ad se credit lein.");
+        return;
+      }
+      credits -= 1;
+      syncUI();
+      document.getElementById("aiBox").textContent =
+        `Topic: ${text}\n\n• Hook: "${text}" par seedha aur engaging opening rakhein.\n• Structure: Main points ko short paragraphs mein baantein.\n• Output Tip: Apne target audience ke hisaab se tone adjust karein.`;
+      setStatus("AI prompt generated (1 AI Credit used).");
+    });
+
+    document.getElementById("checkinBtn").addEventListener("click", (e) => {
+      if (checkinDone) {
+        setStatus("Aaj ka check-in bonus pehle hi claim ho chuka hai.");
+        return;
+      }
+      checkinDone = true;
+      points += 75;
+      e.currentTarget.disabled = true;
+      setStatus("Daily check-in complete! +75 Points mile.");
+      syncUI();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("aiInput").value = btn.dataset.preset;
+        openPage("page-studio");
+        setStatus("Preset prompt Studio mein load ho gaya.");
+      });
+    });
+
+    document.getElementById("tasksJumpBtn").addEventListener("click", () => openPage("page-tasks"));
+    document.getElementById("helpBtn").addEventListener("click", () =>
+      setStatus("Help: Points se Studio level badhayein aur AI Credits se prompt output lein.")
+    );
+    document.getElementById("guideBtn").addEventListener("click", () =>
+      setStatus("Guide: Tasks ya Ad Boost se credits earn karein, phir AI Prompt Generator chalayein.")
+    );
+    document.getElementById("inviteBtn").addEventListener("click", () => {
+      const msg = "Check out this AI Creator Studio Mini App!";
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(`https://t.me/share/url?text=${encodeURIComponent(msg)}`);
+      } else {
+        setStatus("Share link ready.");
+      }
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>
