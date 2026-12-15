@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio & Tasks</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <style>
+    :root {
+      --bg: #120d24;
+      --card: #1d1636;
+      --card-border: #33275c;
+      --gold: #f3b72f;
+      --text: #f7f5ff;
+      --muted: #a69ec7;
+      --nav-bg: #17112c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 16px 84px;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+    }
+    .user-name { font-weight: 700; font-size: 15px; }
+    .user-sub { font-size: 12px; color: var(--muted); }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gold);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .task-title { font-weight: 700; font-size: 15px; }
+    .task-sub { font-size: 13px; color: var(--gold); margin-top: 3px; }
+    .btn-gold {
+      background: linear-gradient(180deg, #ffd05b, var(--gold));
+      color: #1a1204;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-full {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: #130e26;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #130e26;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 14px;
+      resize: vertical;
+    }
+    .output {
+      margin-top: 12px;
+      background: #130e26;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 76px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      color: #e6e1ff;
+    }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 12px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="user-box">
+        <div class="avatar" id="avatarLetter">AI</div>
+        <div>
+          <div class="user-name" id="userName">AI User</div>
+          <div class="user-sub" id="userHandle">@telegram_user</div>
+        </div>
+      </div>
+      <div class="pill">Credits: <span id="creditsVal">2</span></div>
+    </div>
+
+    <div class="status" id="statusText">Ready. Ad dekh kar credits lein ya AI Studio use karein.</div>
+
+    <!-- Page 1: Tasks -->
+    <div class="page active" id="page-tasks">
+      <div class="card">
+        <div class="task-row">
+          <div>
+            <div class="task-title">Watch one AdsGram video</div>
+            <div class="task-sub">+1 AI Credit</div>
+          </div>
+          <button class="btn-gold" id="watchAdBtn" type="button">Watch</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="task-row">
+          <div>
+            <div class="task-title">Try AI Prompt Studio</div>
+            <div class="task-sub">Study notes, captions & ideas</div>
+          </div>
+          <button class="btn-gold" id="goAiBtn" type="button">Open</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2: AI Studio -->
+    <div class="page" id="page-ai">
+      <div class="card">
+        <div class="task-title" style="margin-bottom: 8px;">AI Prompt & Idea Generator</div>
+        <div class="chips">
+          <button class="chip" type="button" data-sample="Short Reels hook ideas on fitness">Reels Hooks</button>
+          <button class="chip" type="button" data-sample="Simple study summary points on photosynthesis">Study Notes</button>
+          <button class="chip" type="button" data-sample="Creative product description for a lamp">Product Copy</button>
+        </div>
+        <textarea id="promptBox" placeholder="Apna prompt likhein ya upar se sample chunein..."></textarea>
+        <button class="btn-gold btn-full" id="runAiBtn" type="button">Generate (1 Credit)</button>
+        <div class="output" id="aiOutput">Aapka AI result yahan dikhega.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-page="page-tasks" type="button">Tasks</button>
+    <button class="nav-btn" data-page="page-ai" type="button">AI Studio</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    if (tgUser?.first_name) {
+      document.getElementById("userName").textContent = tgUser.first_name;
+      document.getElementById("avatarLetter").textContent = tgUser.first_name[0].toUpperCase();
+    }
+    if (tgUser?.username) {
+      document.getElementById("userHandle").textContent = "@" + tgUser.username;
+    }
+
+    // Apne AdsGram dashboard se mila Reward Block ID yahan dalein
+    const BLOCK_ID = "YOUR_REWARD_BLOCK_ID";
+    const AdController = window.Adsgram?.init({ blockId: BLOCK_ID });
+
+    let credits = 2;
+    let busy = false;
+
+    const creditsVal = document.getElementById("creditsVal");
+    const statusText = document.getElementById("statusText");
+    const watchAdBtn = document.getElementById("watchAdBtn");
+    const runAiBtn = document.getElementById("runAiBtn");
+    const promptBox = document.getElementById("promptBox");
+    const aiOutput = document.getElementById("aiOutput");
+
+    function updateCredits() {
+      creditsVal.textContent = credits;
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    document.getElementById("goAiBtn").addEventListener("click", () => switchPage("page-ai"));
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        promptBox.value = chip.dataset.sample;
+        statusText.textContent = "Sample prompt select ho gaya.";
+      });
+    });
+
+    watchAdBtn.addEventListener("click", async () => {
+      if (busy) return;
+      if (!AdController) {
+        statusText.textContent = "AdsGram SDK load nahi hua. Block ID ya network check karein.";
+        return;
+      }
+
+      busy = true;
+      watchAdBtn.disabled = true;
+      statusText.textContent = "Ad load ho raha hai...";
+
+      try {
+        await AdController.show();
+        credits += 1;
+        updateCredits();
+        statusText.textContent = "Ad complete! +1 AI Credit add ho gaya.";
+      } catch (e) {
+        statusText.textContent = "Ad complete nahi hua ya abhi available nahi hai.";
+      } finally {
+        busy = false;
+        watchAdBtn.disabled = false;
+      }
+    });
+
+    runAiBtn.addEventListener("click", () => {
+      if (busy) return;
+      const text = promptBox.value.trim();
+      if (!text) {
+        statusText.textContent = "Pehle prompt likhein ya sample chunein.";
+        return;
+      }
+      if (credits <= 0) {
+        statusText.textContent = "Credits khatam hain. Tasks mein jaakar ad dekhein.";
+        return;
+      }
+
+      credits -= 1;
+      updateCredits();
+      aiOutput.textContent =
+        `Prompt: ${text}\n\n1. Clear Main Idea: "${text}" ko aasaan bhasha mein samjhayein.\n2. Actionable Steps: 2-3 chhote points mein practical output dein.\n3. Next Step: Is idea ko apne audience ya topic ke hisaab se refine karein.`;
+      statusText.textContent = "Generated (1 credit used).";
+    });
+  </script>
+</body>
+</html>
