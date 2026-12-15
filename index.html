@@ -54,3 +54,562 @@
       flex-shrink: 0;
     }
     .user-name { font-weight: 700; font-size: 14px; }
+    .user-sub { font-size: 12px; color: var(--muted); }
+    .balances {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #120d24;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c98f12, var(--gold));
+      transition: width 0.25s ease;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 18px;
+      margin: 12px 2px 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .sub-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 0 0 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .sub-tab.active {
+      color: var(--text);
+      border-bottom: 2px solid var(--gold);
+    }
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #130e26;
+      border: 1px solid var(--card-border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .task-info { flex: 1; }
+    .task-title { font-weight: 700; font-size: 14px; }
+    .task-reward { font-size: 13px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: #191103;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .mini-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wheel-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 14px auto;
+      display: grid;
+      place-items: center;
+    }
+    .pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 22px solid var(--gold-light);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      background: conic-gradient(
+        #7c3aed 0deg 60deg,
+        #059669 60deg 120deg,
+        #d97706 120deg 180deg,
+        #db2777 180deg 240deg,
+        #2563eb 240deg 300deg,
+        #ea580c 300deg 360deg
+      );
+      transition: transform 3.2s cubic-bezier(0.17, 0.89, 0.32, 1);
+      position: relative;
+      box-shadow: 0 0 24px rgba(243, 183, 47, 0.25);
+    }
+    .wheel-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+      white-space: nowrap;
+    }
+    .center-spin {
+      position: absolute;
+      z-index: 4;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 4px solid var(--gold-light);
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: #191103;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+    textarea, .output {
+      width: 100%;
+      background: #130e26;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13px;
+    }
+    textarea { min-height: 80px; margin-bottom: 8px; }
+    .output { min-height: 68px; margin-top: 8px; white-space: pre-wrap; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="user-box">
+        <div class="avatar" id="avatarLetter">N</div>
+        <div>
+          <div class="user-name" id="userName">Nayan</div>
+          <div class="user-sub" id="userHandle">@nayangojo</div>
+        </div>
+      </div>
+      <div class="balances">
+        <div class="pill">🪙 <span id="coinsVal">0</span></div>
+        <div class="pill">✨ <span id="creditsVal">2</span></div>
+      </div>
+    </div>
+
+    <div class="status" id="statusBar">Ready. Tasks poore karein ya Spin aur AI Studio use karein.</div>
+
+    <!-- TAB 1: TASKS -->
+    <div class="page active" id="page-tasks">
+      <div class="card">
+        <div class="progress-top">
+          <span>Coins for 1 Spin</span>
+          <span><span id="coinProgressText">0</span>/5</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="coinBar"></div>
+        </div>
+        <div class="user-sub" style="margin-top: 6px;">
+          <span id="coinsNeededText">5</span> more Coins for 1 Spin
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="daily" type="button">Daily</button>
+        <button class="sub-tab" data-sub="ai" type="button">AI Tool</button>
+      </div>
+
+      <div id="sub-daily">
+        <div class="card">
+          <div class="task-row">
+            <div class="badge-icon">AD</div>
+            <div class="task-info">
+              <div class="task-title">Watch one AdsGram video</div>
+              <div class="task-reward">+2 Coins & +1 AI Credit</div>
+            </div>
+            <button class="btn-gold" id="watchAdTaskBtn" type="button">Watch</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="task-row">
+            <div class="badge-icon">🎁</div>
+            <div class="task-info">
+              <div class="task-title">Daily Starter Pack</div>
+              <div class="task-reward">+5 Coins</div>
+            </div>
+            <button class="btn-gold" id="claimBonusBtn" type="button">Claim</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-ai" style="display: none;">
+        <div class="card">
+          <div class="task-title" style="margin-bottom: 6px;">Quick AI Prompt Generator</div>
+          <textarea id="aiPrompt" placeholder="Koi bhi topic ya prompt likhein..."></textarea>
+          <button class="btn-gold" style="width:100%;" id="runAiBtn" type="button">Generate (1 AI Credit)</button>
+          <div class="output" id="aiResult">AI output yahan dikhega.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SHARE -->
+    <div class="page" id="page-share">
+      <div class="card">
+        <div class="task-title">Invite Friends</div>
+        <div class="user-sub" style="margin: 6px 0 12px;">
+          Apne doston ke saath bot link share karein aur mini app explore karein.
+        </div>
+        <button class="btn-gold" style="width:100%;" id="shareAppBtn" type="button">Share Mini App</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: SPIN -->
+    <div class="page" id="page-spin">
+      <div class="mini-grid">
+        <button class="mini-btn" id="quickBonusBtn" type="button">🎁 Bonus</button>
+        <button class="mini-btn" id="quickTaskBtn" type="button">🚩 Tasks</button>
+        <button class="mini-btn" id="quickRulesBtn" type="button">ℹ️ Rules</button>
+        <button class="mini-btn" id="quickLogBtn" type="button">📄 Log</button>
+      </div>
+
+      <div class="card">
+        <div class="progress-top">
+          <span>Spin Cost: 5 Coins</span>
+          <span>Available Spins: <span id="spinsCount">0</span></span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="spinBar"></div>
+        </div>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <span class="wheel-label" style="transform: rotate(30deg) translate(46px, -6px);">+3 Coins</span>
+          <span class="wheel-label" style="transform: rotate(90deg) translate(46px, -6px);">+1 Credit</span>
+          <span class="wheel-label" style="transform: rotate(150deg) translate(46px, -6px);">+5 Coins</span>
+          <span class="wheel-label" style="transform: rotate(210deg) translate(46px, -6px);">Try Again</span>
+          <span class="wheel-label" style="transform: rotate(270deg) translate(46px, -6px);">+2 Credits</span>
+          <span class="wheel-label" style="transform: rotate(330deg) translate(46px, -6px);">+1 Coin</span>
+        </div>
+        <button class="center-spin" id="spinBtn" type="button">SPIN<br><span style="font-size:11px;">5 Coins</span></button>
+      </div>
+
+      <div class="card">
+        <div class="task-row">
+          <div>
+            <div class="task-title">Need more Coins?</div>
+            <div class="user-sub">Watch an ad to earn coins faster</div>
+          </div>
+          <button class="btn-gold" id="spinAdBtn" type="button">Watch Ad</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: TOP -->
+    <div class="page" id="page-top">
+      <div class="card">
+        <div class="task-title" style="margin-bottom: 8px;">Activity Highlights</div>
+        <div class="user-sub">1. Active AI & Tasks Mini App</div>
+        <div class="user-sub" style="margin-top: 4px;">2. Earn Coins & AI Credits through tasks</div>
+        <div class="user-sub" style="margin-top: 4px;">3. Use AI Credits for prompts & ideas</div>
+      </div>
+    </div>
+
+    <!-- TAB 5: ME -->
+    <div class="page" id="page-me">
+      <div class="card">
+        <div class="task-title" style="margin-bottom: 8px;">My Summary</div>
+        <div class="user-sub">Coins: <strong id="meCoins">0</strong></div>
+        <div class="user-sub" style="margin-top: 4px;">AI Credits: <strong id="meCredits">2</strong></div>
+        <div class="user-sub" style="margin-top: 4px;">Last Activity: <strong id="lastLog">None</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-page="page-tasks" type="button">Tasks</button>
+    <button class="nav-btn" data-page="page-share" type="button">Share</button>
+    <button class="nav-btn" data-page="page-spin" type="button">SPIN</button>
+    <button class="nav-btn" data-page="page-top" type="button">Top</button>
+    <button class="nav-btn" data-page="page-me" type="button">Me</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    if (tgUser?.first_name) {
+      document.getElementById("userName").textContent = tgUser.first_name;
+      document.getElementById("avatarLetter").textContent = tgUser.first_name[0].toUpperCase();
+    }
+    if (tgUser?.username) {
+      document.getElementById("userHandle").textContent = "@" + tgUser.username;
+    }
+
+    // Apne AdsGram dashboard se mila Reward Block ID yahan dalein
+    const BLOCK_ID = "YOUR_REWARD_BLOCK_ID";
+    const AdController = window.Adsgram?.init({ blockId: BLOCK_ID });
+
+    const SPIN_COST = 5;
+    let coins = 0;
+    let credits = 2;
+    let currentAngle = 0;
+    let busy = false;
+    let bonusClaimed = false;
+    let lastLog = "Ready";
+
+    const segments = [
+      { label: "+3 Coins", type: "coins", amount: 3 },
+      { label: "+1 Credit", type: "credits", amount: 1 },
+      { label: "+5 Coins", type: "coins", amount: 5 },
+      { label: "Try Again", type: "none", amount: 0 },
+      { label: "+2 Credits", type: "credits", amount: 2 },
+      { label: "+1 Coin", type: "coins", amount: 1 }
+    ];
+
+    function setStatus(msg) {
+      document.getElementById("statusBar").textContent = msg;
+      lastLog = msg;
+      document.getElementById("lastLog").textContent = lastLog;
+    }
+
+    function refreshUI() {
+      document.getElementById("coinsVal").textContent = coins;
+      document.getElementById("creditsVal").textContent = credits;
+      document.getElementById("meCoins").textContent = coins;
+      document.getElementById("meCredits").textContent = credits;
+
+      const spinsAvailable = Math.floor(coins / SPIN_COST);
+      const remainder = coins % SPIN_COST;
+      const needed = remainder === 0 && coins === 0 ? SPIN_COST : (SPIN_COST - remainder) % SPIN_COST;
+      const pct = Math.min(100, Math.round((remainder / SPIN_COST) * 100));
+
+      document.getElementById("coinProgressText").textContent = remainder;
+      document.getElementById("coinsNeededText").textContent = needed === 0 ? SPIN_COST : needed;
+      document.getElementById("coinBar").style.width = pct + "%";
+      document.getElementById("spinBar").style.width = pct + "%";
+      document.getElementById("spinsCount").textContent = spinsAvailable;
+      document.getElementById("spinBtn").disabled = busy || coins < SPIN_COST;
+    }
+
+    function openPage(pageId) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openPage(btn.dataset.page));
+    });
+
+    document.querySelectorAll(".sub-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const isAi = tab.dataset.sub === "ai";
+        document.getElementById("sub-daily").style.display = isAi ? "none" : "block";
+        document.getElementById("sub-ai").style.display = isAi ? "block" : "none";
+      });
+    });
+
+    async function handleRewardAd(sourceBtn) {
+      if (busy) return;
+      if (!AdController) {
+        setStatus("AdsGram SDK load nahi hua. Block ID check karein.");
+        return;
+      }
+      busy = true;
+      sourceBtn.disabled = true;
+      refreshUI();
+      setStatus("Ad load ho raha hai...");
+
+      try {
+        await AdController.show();
+        coins += 2;
+        credits += 1;
+        setStatus("Ad complete! +2 Coins aur +1 AI Credit mile.");
+      } catch (err) {
+        setStatus("Ad complete nahi hua ya abhi available nahi hai.");
+      } finally {
+        busy = false;
+        sourceBtn.disabled = false;
+        refreshUI();
+      }
+    }
+
+    document.getElementById("watchAdTaskBtn").addEventListener("click", (e) => handleRewardAd(e.currentTarget));
+    document.getElementById("spinAdBtn").addEventListener("click", (e) => handleRewardAd(e.currentTarget));
+
+    function claimBonus() {
+      if (bonusClaimed) {
+        setStatus("Starter bonus aaj claim ho chuka hai.");
+        return;
+      }
+      bonusClaimed = true;
+      coins += 5;
+      document.getElementById("claimBonusBtn").disabled = true;
+      setStatus("Starter Pack claim hua! +5 Coins add ho gaye.");
+      refreshUI();
+    }
+
+    document.getElementById("claimBonusBtn").addEventListener("click", claimBonus);
+    document.getElementById("quickBonusBtn").addEventListener("click", claimBonus);
+    document.getElementById("quickTaskBtn").addEventListener("click", () => openPage("page-tasks"));
+    document.getElementById("quickRulesBtn").addEventListener("click", () =>
+      setStatus("Rules: 5 Coins se 1 Spin hota hai; AI Credits se prompt output milta hai.")
+    );
+    document.getElementById("quickLogBtn").addEventListener("click", () => openPage("page-me"));
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (busy || coins < SPIN_COST) return;
+      busy = true;
+      coins -= SPIN_COST;
+      refreshUI();
+
+      const idx = Math.floor(Math.random() * segments.length);
+      const sliceDeg = 60;
+      const targetSliceCenter = idx * sliceDeg + sliceDeg / 2;
+      const extraSpins = 360 * 4;
+      currentAngle += extraSpins + (360 - targetSliceCenter);
+
+      document.getElementById("wheel").style.transform = `rotate(${currentAngle}deg)`;
+      setStatus("Wheel spin ho raha hai...");
+
+      setTimeout(() => {
+        const prize = segments[idx];
+        if (prize.type === "coins") coins += prize.amount;
+        if (prize.type === "credits") credits += prize.amount;
+        setStatus(`Spin result: ${prize.label}`);
+        busy = false;
+        refreshUI();
+      }, 3250);
+    });
+
+    document.getElementById("runAiBtn").addEventListener("click", () => {
+      const prompt = document.getElementById("aiPrompt").value.trim();
+      if (!prompt) {
+        setStatus("Pehle koi prompt likhein.");
+        return;
+      }
+      if (credits <= 0) {
+        setStatus("AI Credits khatam hain. Ad dekh kar credit lein.");
+        return;
+      }
+      credits -= 1;
+      refreshUI();
+      document.getElementById("aiResult").textContent =
+        `Topic: ${prompt}\n\n• Summary: "${prompt}" ke liye clean outline taiyaar hai.\n• Point 1: Main concept ko simple shabdon mein rakhein.\n• Point 2: Practical example ya next step add karein.`;
+      setStatus("AI output generated (1 AI Credit used).");
+    });
+
+    document.getElementById("shareAppBtn").addEventListener("click", () => {
+      const shareText = "Check out this AI & Tasks Mini App on Telegram!";
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(`https://t.me/share/url?text=${encodeURIComponent(shareText)}`);
+      } else {
+        setStatus("Share link ready.");
+      }
+    });
+
+    refreshUI();
+  </script>
+</body>
+</html>
