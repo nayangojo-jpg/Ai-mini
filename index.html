@@ -2,625 +2,291 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Studio Tycoon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>grpbot</title>
+
+  <!-- Telegram Web App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <!-- Adsgram SDK -->
+  <script id="adsgram-script" src="https://sad.adsgram.ai/js/sad.min.js"></script>
+
   <style>
-    :root {
-      --bg: #0f1218;
-      --card: #181d27;
-      --card-2: #202736;
-      --border: #2c3548;
-      --accent: #a3e635;
-      --accent-dark: #65a30d;
-      --gold: #facc15;
-      --text: #f3f6fa;
-      --muted: #9aa6bc;
-      --nav: #12161f;
-    }
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 12px 12px 84px;
-      font-family: system-ui, -apple-system, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .app {
-      max-width: 460px;
-      margin: 0 auto;
-    }
-    .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .profile-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px 5px 6px;
-    }
-    .avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 12px;
-      color: #fff;
-    }
-    .lvl-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .stats-group {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .stat-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .plus-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: #0e1406;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .stage-box {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 20%, #2b3552 0%, #151924 65%, #0e1118 100%);
-      padding: 16px 12px;
-      margin-bottom: 10px;
-      min-height: 230px;
-    }
-    .stage-header {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      color: #fff;
-    }
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .stage-layout {
-      display: grid;
-      grid-template-columns: 74px 1fr 74px;
-      align-items: center;
-      gap: 6px;
-    }
-    .side-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
-    .side-action {
-      background: none;
-      border: none;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 2px;
-    }
-    .round-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--card-2);
-      border: 2px solid #475569;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-    }
-    .side-label {
-      background: rgba(15, 18, 24, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .hero-card {
-      background: rgba(24, 29, 39, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-    .hero-emblem {
-      font-size: 46px;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .hero-caption {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .hero-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .milestone-strip {
+
+    body {
+      background-color: #03060d;
+      color: #ffffff;
       display: flex;
       justify-content: center;
-      gap: 18px;
-      margin-top: 12px;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .build-card {
-      background: var(--card);
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      border-radius: 14px;
-      padding: 11px 13px;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      cursor: pointer;
+      min-height: 100vh;
+      padding: 16px;
     }
-    .build-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .build-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--card-2);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-    .build-kicker {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .build-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .build-arrow {
-      color: var(--accent);
-      font-size: 18px;
-      font-weight: 900;
-    }
-    .panel-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-    .panel-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .panel-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .btn-accent {
-      background: var(--accent);
-      color: #0d1305;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .btn-accent:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    textarea, .output {
+
+    .card {
+      background: #0b0f19;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 28px;
+      padding: 32px 22px;
       width: 100%;
-      background: #11151d;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 13px;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+      text-align: center;
     }
-    textarea { min-height: 76px; margin-bottom: 8px; }
-    .output { min-height: 64px; margin-top: 8px; white-space: pre-wrap; }
-    .status-line {
-      font-size: 12px;
-      color: var(--gold);
-      margin-bottom: 8px;
-      min-height: 16px;
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
     }
-    .page { display: none; }
-    .page.active { display: block; }
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--nav);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 16px;
+      background: #131a29;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
     }
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6, #60a5fa);
+      background-size: 200% 100%;
+      border-radius: 20px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      animation: shimmer 1.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 2px;
-      cursor: pointer;
+      gap: 14px;
     }
-    .nav-btn.active { color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-share {
+      background: #1d75f2;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(29, 117, 242, 0.3);
+    }
+
+    .btn-unlock {
+      background: #162032;
+      color: #ffffff;
+    }
+
+    .btn-unlock.completed {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="hud">
-      <div class="profile-pill">
-        <div class="avatar" id="avatarLetter">N</div>
-        <span class="lvl-badge">LVL <span id="lvlVal">1</span></span>
-      </div>
-      <div class="stats-group">
-        <div class="stat-pill">⚡ <span id="energyVal">50</span></div>
-        <div class="stat-pill">💠 <span id="pointsVal">400</span></div>
-        <div class="stat-pill">✨ <span id="creditsVal">10</span></div>
-        <button class="plus-btn" id="hudAdBtn" type="button" title="Watch Ad">+</button>
-      </div>
+
+  <div class="card">
+    <div class="card-title">MEDIA ACCESS IS LOCKED</div>
+
+    <div class="progress-bar-bg">
+      <div id="progress-fill" class="progress-bar-fill"></div>
     </div>
 
-    <div class="status-line" id="statusLine">Studio ready. Modules upgrade karein ya AI Prompts generate karein.</div>
-
-    <!-- TAB 1: STUDIO (Main Screen) -->
-    <div class="page active" id="page-studio">
-      <div class="stage-box">
-        <div class="stage-header">
-          <div class="brand-title">AI FOUNDRY</div>
-          <div class="brand-sub">CREATOR STUDIO</div>
-        </div>
-
-        <div class="stage-layout">
-          <div class="side-col">
-            <button class="side-action" id="helpBtn" type="button">
-              <span class="round-icon">❓</span>
-              <span class="side-label">Help?</span>
-            </button>
-            <button class="side-action" id="guideBtn" type="button">
-              <span class="round-icon">📘</span>
-              <span class="side-label">Guide</span>
-            </button>
-            <button class="side-action" id="inviteBtn" type="button">
-              <span class="round-icon">👥</span>
-              <span class="side-label">Invite</span>
-            </button>
-          </div>
-
-          <div class="hero-card">
-            <div class="hero-emblem">🤖💡</div>
-            <div class="hero-caption" id="studioHeadline">Content & Prompt Lab</div>
-            <div class="hero-sub">Points earn karein aur AI Credits se ideas banayein</div>
-          </div>
-
-          <div class="side-col">
-            <button class="side-action" id="boostBtn" type="button">
-              <span class="round-icon">🎬</span>
-              <span class="side-label">Ad Boost</span>
-            </button>
-            <button class="side-action" id="tasksJumpBtn" type="button">
-              <span class="round-icon">📝</span>
-              <span class="side-label">Tasks</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="milestone-strip">
-          <span>Rank: Starter</span>
-          <span>•</span>
-          <span>Active Studio</span>
-        </div>
-      </div>
-
-      <div class="build-card" id="upgradeCard">
-        <div class="build-left">
-          <div class="build-thumb">🛠️</div>
-          <div>
-            <div class="build-kicker">Upgrade Module</div>
-            <div class="build-name" id="moduleName">Prompt Engine v1 (Cost: 100 pts)</div>
-          </div>
-        </div>
-        <div class="build-arrow">↗</div>
-      </div>
-
-      <div class="panel-card">
-        <div class="panel-title">AI Prompt Generator</div>
-        <div class="panel-sub">1 AI Credit = structured prompt idea, caption, ya study note</div>
-        <textarea id="aiInput" placeholder="Apna topic ya idea likhein..."></textarea>
-        <div class="row-between">
-          <button class="btn-accent" id="genBtn" type="button">Generate (1 Credit)</button>
-          <button class="btn-accent" id="cardAdBtn" type="button">Watch Ad (+1 Credit)</button>
-        </div>
-        <div class="output" id="aiBox">Aapka AI result yahan aayega.</div>
-      </div>
+    <div class="progress-meta">
+      <span id="percent-text">0% Completed</span>
+      <span id="tasks-text">0 / 6 Tasks</span>
     </div>
 
-    <!-- TAB 2: TASKS -->
-    <div class="page" id="page-tasks">
-      <div class="panel-card">
-        <div class="row-between">
-          <div>
-            <div class="panel-title">Watch AdsGram Video</div>
-            <div class="panel-sub" style="margin-bottom:0;">+50 Studio Points & +1 AI Credit</div>
-          </div>
-          <button class="btn-accent" id="taskAdBtn" type="button">Watch</button>
-        </div>
-      </div>
-      <div class="panel-card">
-        <div class="row-between">
-          <div>
-            <div class="panel-title">Daily Studio Check-in</div>
-            <div class="panel-sub" style="margin-bottom:0;">+75 Studio Points</div>
-          </div>
-          <button class="btn-accent" id="checkinBtn" type="button">Claim</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: PROMPTS -->
-    <div class="page" id="page-prompts">
-      <div class="panel-card">
-        <div class="panel-title">Preset Prompt Ideas</div>
-        <div class="panel-sub">Tap karke Studio tab mein load karein</div>
-        <div class="row-between" style="margin-bottom:8px;">
-          <span style="font-size:13px;">Short video script & hook ideas</span>
-          <button class="btn-accent" data-preset="Short video script and hook ideas for creators" type="button">Use</button>
-        </div>
-        <div class="row-between">
-          <span style="font-size:13px;">Exam revision notes & key points</span>
-          <button class="btn-accent" data-preset="Clear revision notes and key bullet points" type="button">Use</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: MODULES -->
-    <div class="page" id="page-modules">
-      <div class="panel-card">
-        <div class="panel-title">Studio Modules</div>
-        <div class="panel-sub">Modules upgrade karne se aapka Studio Level badhta hai</div>
-        <div class="row-between">
-          <span style="font-size:13px;" id="modSummary">Current Level: 1 • Studio Points: 400</span>
-          <button class="btn-accent" id="modUpgradeBtn" type="button">Upgrade (100 pts)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 5: PROFILE -->
-    <div class="page" id="page-profile">
-      <div class="panel-card">
-        <div class="panel-title" id="profName">Creator</div>
-        <div class="panel-sub" id="profHandle">@telegram_user</div>
-        <div style="font-size:13px; color:var(--muted);">
-          Level: <strong id="profLvl" style="color:var(--text);">1</strong> •
-          AI Credits: <strong id="profCredits" style="color:var(--text);">10</strong>
-        </div>
-      </div>
+    <div class="btn-group">
+      <button class="btn btn-share" onclick="handleShare()">SHARE</button>
+      <button id="unlock-btn" class="btn btn-unlock" onclick="handleTaskClick()">UNLOCK VIDEOS (0/6)</button>
     </div>
   </div>
 
-  <div class="bottom-nav">
-    <button class="nav-btn active" data-page="page-studio" type="button"><span>🏠</span><span>Studio</span></button>
-    <button class="nav-btn" data-page="page-tasks" type="button"><span>✅</span><span>Tasks</span></button>
-    <button class="nav-btn" data-page="page-prompts" type="button"><span>💡</span><span>Prompts</span></button>
-    <button class="nav-btn" data-page="page-modules" type="button"><span>🧱</span><span>Modules</span></button>
-    <button class="nav-btn" data-page="page-profile" type="button"><span>👤</span><span>Profile</span></button>
-  </div>
-
-  <script>
-    const tg = window.Telegram?.WebApp;
-    tg?.ready();
-    tg?.expand();
-
-    const tgUser = tg?.initDataUnsafe?.user;
-    if (tgUser?.first_name) {
-      document.getElementById("avatarLetter").textContent = tgUser.first_name[0].toUpperCase();
-      document.getElementById("profName").textContent = tgUser.first_name;
-    }
-    if (tgUser?.username) {
-      document.getElementById("profHandle").textContent = "@" + tgUser.username;
+<script>
+    let tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
     }
 
-    const BLOCK_ID = "65599";
-    const AdController = window.Adsgram?.init({ blockId: BLOCK_ID });
+    let completedTasks = 0;
+    const totalTasks = 6;
+    const ADSGRAM_BLOCK_ID = "65823";
 
-    let level = 1;
-    let energy = 50;
-    let points = 400;
-    let credits = 10;
-    let checkinDone = false;
-    let busy = false;
+    const FINAL_DESTINATION_URL = "https://t.me/+-zk9AW0jD04yMDJl";
+    const SHARE_LINK = `https://t.me/share/url?url=${encodeURIComponent(FINAL_DESTINATION_URL)}&text=${encodeURIComponent("Watch HD Videos")}`;
 
-    const UPGRADE_COST = 100;
-
-    function setStatus(msg) {
-      document.getElementById("statusLine").textContent = msg;
-    }
-
-    function syncUI() {
-      document.getElementById("lvlVal").textContent = level;
-      document.getElementById("energyVal").textContent = energy;
-      document.getElementById("pointsVal").textContent = points;
-      document.getElementById("creditsVal").textContent = credits;
-      document.getElementById("profLvl").textContent = level;
-      document.getElementById("profCredits").textContent = credits;
-      document.getElementById("modSummary").textContent =
-        `Current Level: ${level} • Studio Points: ${points}`;
-      document.getElementById("moduleName").textContent =
-        `Prompt Engine v${level} (Cost: ${UPGRADE_COST} pts)`;
-    }
-
-    function openPage(pageId) {
-      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-      document.getElementById(pageId).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.page === pageId);
-      });
-    }
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openPage(btn.dataset.page));
-    });
-
-    async function runRewardAd(btn) {
-      if (busy) return;
-      if (!AdController) {
-        setStatus("AdsGram SDK load nahi hua. Block ID ya network check karein.");
+    function handleTaskClick() {
+      if (completedTasks >= totalTasks) {
+        openFinalLink();
         return;
       }
-      busy = true;
-      if (btn) btn.disabled = true;
-      setStatus("Ad load ho raha hai...");
 
-      try {
-        await AdController.show();
-        points += 50;
-        credits += 1;
-        energy = Math.min(100, energy + 10);
-        setStatus("Ad complete! +50 Points aur +1 AI Credit add ho gaya.");
-      } catch (e) {
-        setStatus("Ad complete nahi hua ya abhi available nahi hai.");
-      } finally {
-        busy = false;
-        if (btn) btn.disabled = false;
-        syncUI();
+      // Step 1: Direct progress without ad
+      if (completedTasks === 0) {
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.notificationOccurred('success');
+        }
+        completedTasks = 1;
+        updateUI();
+        startCooldown(3); // 3 sec quick delay before 2nd task
+        return;
       }
+
+      // Step 2 onwards: Show Adsgram Ad
+      const unlockBtn = document.getElementById('unlock-btn');
+      unlockBtn.disabled = true;
+      executeAdCall();
     }
 
-    document.getElementById("hudAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
-    document.getElementById("boostBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
-    document.getElementById("cardAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
-    document.getElementById("taskAdBtn").addEventListener("click", (e) => runRewardAd(e.currentTarget));
+    function executeAdCall() {
+      const unlockBtn = document.getElementById('unlock-btn');
 
-    function upgradeStudio() {
-      if (points < UPGRADE_COST) {
-        setStatus(`Upgrade ke liye kam se kam ${UPGRADE_COST} Studio Points chahiye.`);
-        return;
-      }
-      points -= UPGRADE_COST;
-      level += 1;
-      setStatus(`Studio upgraded to Level ${level}!`);
-      syncUI();
-    }
+      if (typeof window.Adsgram !== "undefined") {
+        try {
+          const AdController = window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID });
 
-    document.getElementById("upgradeCard").addEventListener("click", upgradeStudio);
-    document.getElementById("modUpgradeBtn").addEventListener("click", upgradeStudio);
-
-    document.getElementById("genBtn").addEventListener("click", () => {
-      const text = document.getElementById("aiInput").value.trim();
-      if (!text) {
-        setStatus("Pehle koi topic ya prompt likhein.");
-        return;
-      }
-      if (credits <= 0) {
-        setStatus("AI Credits khatam hain. Watch Ad se credit lein.");
-        return;
-      }
-      credits -= 1;
-      syncUI();
-      document.getElementById("aiBox").textContent =
-        `Topic: ${text}\n\n• Hook: "${text}" par seedha aur engaging opening rakhein.\n• Structure: Main points ko short paragraphs mein baantein.\n• Output Tip: Apne target audience ke hisaab se tone adjust karein.`;
-      setStatus("AI prompt generated (1 AI Credit used).");
-    });
-
-    document.getElementById("checkinBtn").addEventListener("click", (e) => {
-      if (checkinDone) {
-        setStatus("Aaj ka check-in bonus pehle hi claim ho chuka hai.");
-        return;
-      }
-      checkinDone = true;
-      points += 75;
-      e.currentTarget.disabled = true;
-      setStatus("Daily check-in complete! +75 Points mile.");
-      syncUI();
-    });
-
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById("aiInput").value = btn.dataset.preset;
-        openPage("page-studio");
-        setStatus("Preset prompt Studio mein load ho gaya.");
-      });
-    });
-
-    document.getElementById("tasksJumpBtn").addEventListener("click", () => openPage("page-tasks"));
-    document.getElementById("helpBtn").addEventListener("click", () =>
-      setStatus("Help: Points se Studio level badhayein aur AI Credits se prompt output lein.")
-    );
-    document.getElementById("guideBtn").addEventListener("click", () =>
-      setStatus("Guide: Tasks ya Ad Boost se credits earn karein, phir AI Prompt Generator chalayein.")
-    );
-    document.getElementById("inviteBtn").addEventListener("click", () => {
-      const msg = "Check out this AI Creator Studio Mini App!";
-      if (tg?.openTelegramLink) {
-        tg.openTelegramLink(`https://t.me/share/url?text=${encodeURIComponent(msg)}`);
+          AdController.show()
+            .then((result) => {
+              if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred('success');
+              }
+              completedTasks++;
+              updateUI();
+              startCooldown(5); // 5 sec cooldown to prevent Adsgram limit error
+            })
+            .catch((error) => {
+              updateUI();
+              startCooldown(3);
+            });
+        } catch (err) {
+          updateUI();
+          startCooldown(3);
+        }
       } else {
-        setStatus("Share link ready.");
+        updateUI();
+        startCooldown(3);
       }
-    });
+    }
 
-    syncUI();
+    function startCooldown(seconds) {
+      if (completedTasks >= totalTasks) return;
+
+      const unlockBtn = document.getElementById('unlock-btn');
+      unlockBtn.disabled = true;
+      let timeLeft = seconds;
+
+      const timer = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          unlockBtn.disabled = false;
+          unlockBtn.innerText = `UNLOCK VIDEOS (${completedTasks}/${totalTasks})`;
+        } else {
+          unlockBtn.innerText = `WAIT ${timeLeft}s... (${completedTasks}/${totalTasks})`;
+          timeLeft--;
+        }
+      }, 1000);
+    }
+
+    function updateUI() {
+      if (completedTasks > totalTasks) completedTasks = totalTasks;
+
+      const percent = Math.round((completedTasks / totalTasks) * 100);
+
+      document.getElementById('percent-text').innerText = `${percent}% Completed`;
+      document.getElementById('tasks-text').innerText = `${completedTasks} / ${totalTasks} Tasks`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      const unlockBtn = document.getElementById('unlock-btn');
+
+      if (completedTasks >= totalTasks) {
+        unlockBtn.disabled = false;
+        unlockBtn.classList.add('completed');
+        unlockBtn.innerText = "▶ WATCH FULL VIDEO NOW";
+      }
+    }
+
+    function handleShare() {
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(SHARE_LINK);
+      } else {
+        window.open(SHARE_LINK, '_blank');
+      }
+    }
+
+    function openFinalLink() {
+      if (tg && tg.openTelegramLink && FINAL_DESTINATION_URL.includes("t.me")) {
+        tg.openTelegramLink(FINAL_DESTINATION_URL);
+      } else {
+        window.location.href = FINAL_DESTINATION_URL;
+      }
+    }
   </script>
+
 </body>
 </html>
